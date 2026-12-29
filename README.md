@@ -1,10 +1,19 @@
-<p align="center"><img src="docs/gfx-logo.png" alt="Global Fin X" width="160"></p>
+<p align="center">
+  <a href="https://viveksha.in">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/viveksha-logo-dark.svg">
+      <img src="docs/viveksha-logo.svg" alt="Viveksha Innovations" width="260">
+    </picture>
+  </a>
+</p>
 
 # SvnAdmin
 
 **A modern web admin portal for Subversion servers.** Manage users, groups, repositories and folder permissions from
 the browser instead of hand-editing `htpasswd` and `authz` files, with two-step sign-in, an audit log and an access
 review that shows exactly what SVN will enforce.
+
+SvnAdmin is an open-source product of [Viveksha Innovations](https://viveksha.in).
 
 SvnAdmin works with an existing **Apache httpd + mod_dav_svn** server that uses an `AuthUserFile` (htpasswd) and an
 `AuthzSVNAccessFile`. Developers keep using TortoiseSVN or the `svn` command line exactly as before.
@@ -56,7 +65,7 @@ Screenshots use sample data only.
 
 **Ease of use**
 - Light and dark mode, `Ctrl+K` global search and keyboard shortcuts, works on phones
-- Ships with the Global Fin X logo and colours; set your own product name and logo with `Svn:ProductName` and `Svn:LogoFile`
+- Ships with the Viveksha logo and colours; set your own product name and logo with `Svn:ProductName` and `Svn:LogoFile`
 
 ## Requirements
 
@@ -163,4 +172,7 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Copyright (c) 2026 Viveksha Innovations Pvt Ltd.
+
+The licence covers the code, not the Viveksha name and logo. If you publish your own version, please use your own name
+and logo.

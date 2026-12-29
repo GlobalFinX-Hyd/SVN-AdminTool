@@ -16,7 +16,7 @@
   --mx-focus-ring: 0 0 0 3px color-mix(in srgb, var(--sa-primary) 30%, transparent);
 
   /* Primary as TEXT must be readable on white; --sa-primary is a fill colour. */
-  --mx-primary-text: #1667A8;
+  --mx-primary-text: #8a5a00; /* dark gold: the brand gold fails contrast as text on white */
   --mx-on-primary: #ffffff;
 
   --mx-surface-2: #f8fafc;       /* table header, zebra, hover */
@@ -34,7 +34,7 @@
 
 .dark-theme {
   --mx-primary-text: var(--sa-primary);
-  --mx-on-primary: #0b1220;
+  --mx-on-primary: #040d1c;
   --mx-surface-2: #202020;
   --mx-hover: rgba(255, 255, 255, 0.05);
   --mx-border-strong: rgba(255, 255, 255, 0.18);
@@ -292,7 +292,7 @@ input.mx-input, select.mx-input, textarea.mx-input {
 
 /* ── Shell chrome (app-shell) ── moved out of the component stylesheet to stay inside its size budget. */
 app-shell .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-app-shell .brand-logo { height: 28px; width: auto; object-fit: contain; }
+app-shell .brand-logo { height: 32px; width: auto; object-fit: contain; }
 app-shell .brand-char { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; color: var(--sa-text-primary); border: 1px solid var(--sa-border); border-radius: 8px; }
 app-shell .brand-name { font-size: 1rem; font-weight: 700; color: var(--sa-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.2px; }
 app-shell .icon-btn {
@@ -330,7 +330,7 @@ app-shell .apps-item {
   color: var(--sa-text-secondary); text-decoration: none; font-size: .875rem; white-space: nowrap;
 }
 app-shell .apps-item:hover, app-shell .apps-item:focus-visible { background: var(--shell-item-hover); color: var(--sa-text-primary); outline: none; }
-app-shell .apps-item.current { color: var(--sa-primary, #1B75BB); font-weight: 600; }
+app-shell .apps-item.current { color: var(--sa-primary); font-weight: 600; }
 app-shell .apps-ico { width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--shell-item-hover); flex: none; }
 app-shell .group-head {
   width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; margin: 0;

@@ -26,7 +26,7 @@ const MOBILE_QUERY = '(max-width: 899.98px)';
     <div class="shell" [class.compact]="compact() && !mobile()" [class.mobile]="mobile()" [class.drawer-open]="drawerOpen()" (keydown.escape)="drawerOpen.set(false)">
       <header class="header">
         <a class="brand" routerLink="/" [attr.aria-label]="brand.productName() + ' home'">
-          <img class="brand-logo" [src]="brand.logoUrl" alt="" />
+          <img class="brand-logo" [src]="brand.logoUrl()" alt="" />
           <span class="brand-name">{{ brand.productName() }}</span>
         </a>
         <button type="button" class="icon-btn sidebar-toggle" aria-controls="mx-sidebar" [attr.aria-expanded]="expanded()"

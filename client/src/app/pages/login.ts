@@ -16,7 +16,7 @@ import { Toasts } from '../core/ui';
     <div class="login-page">
       <div class="mx-card login-card">
         <div class="brand">
-          <img [src]="brand.logoUrl" class="brand-logo" alt="" />
+          <img [src]="brand.logoUrl()" class="brand-logo" alt="" />
           <h1>{{ brand.productName() }}</h1>
           <p>{{ step() === 'password' ? 'Sign in with your SVN username and password' : 'Two-step sign-in' }}</p>
         </div>

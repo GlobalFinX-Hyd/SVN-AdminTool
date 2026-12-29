@@ -198,10 +198,11 @@ app.MapGet("/api/health", () => Results.Ok(new { ok = true })).AllowAnonymous();
 app.MapGet("/api/public/branding", (IOptions<SvnOptions> opt) =>
     Results.Ok(new { productName = string.IsNullOrWhiteSpace(opt.Value.ProductName) ? "SVN Admin" : opt.Value.ProductName.Trim() }))
     .AllowAnonymous();
-app.MapGet("/api/public/logo", (IOptions<SvnOptions> opt) =>
+// The built-in logo has a version for dark backgrounds (?dark=true); a custom logo is used for both.
+app.MapGet("/api/public/logo", (IOptions<SvnOptions> opt, bool dark = false) =>
 {
     var file = opt.Value.LogoFile;
-    if (string.IsNullOrWhiteSpace(file) || !File.Exists(file)) return Results.Redirect("/logo.png");
+    if (string.IsNullOrWhiteSpace(file) || !File.Exists(file)) return Results.Redirect(dark ? "/logo-dark.svg" : "/logo.svg");
     var type = Path.GetExtension(file).ToLowerInvariant() switch
     {
         ".svg" => "image/svg+xml", ".ico" => "image/x-icon", ".jpg" or ".jpeg" => "image/jpeg", ".webp" => "image/webp", _ => "image/png",

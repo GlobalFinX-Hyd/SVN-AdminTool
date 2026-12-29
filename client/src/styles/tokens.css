@@ -2,9 +2,7 @@
 /* ── Light Mode / Global Tokens ── */
 :root, .light-theme {
   /* Brand Colors */
-  --sa-primary:         #1B75BB; /* Global Fin X blue */
-  --sa-accent:          #F7941D; /* Global Fin X orange */
-  --sa-navy:            #0B3157; /* Global Fin X navy */
+  --sa-primary:         #0b1d35; /* Viveksha navy */
   --sa-success:         #2E7D32;
   --sa-danger:          #D32F2F;
   --sa-warning:         #F57C00;
@@ -13,7 +11,7 @@
   --sa-border:          #e2e8f0;
   
   /* Text Colors */
-  --sa-text-primary:    #0B3157;
+  --sa-text-primary:    #0b1d35;
   --sa-text-secondary:  #475569;
   --sa-text-muted:      #94a3b8;
   
@@ -25,8 +23,8 @@
   --shell-bg:               #f8fafc;
   --shell-sidebar-bg:       rgba(255, 255, 255, 0.75);
   --shell-sidebar-border:   rgba(255, 255, 255, 0.45);
-  --shell-sidebar-active:   rgba(27, 117, 187, 0.10);
-  --shell-item-hover:       rgba(27, 117, 187, 0.05);
+  --shell-sidebar-active:   rgba(11, 29, 53, 0.08);
+  --shell-item-hover:       rgba(11, 29, 53, 0.04);
   --shell-header-bg:        rgba(255, 255, 255, 0.75);
   --shell-header-border:    rgba(255, 255, 255, 0.35);
   --shell-pill-bg:          #ffffff;
@@ -45,9 +43,7 @@
 /* ── Dark Mode Tokens (neutral greys / black — no blue tints) ── */
 .dark-theme {
   /* Brand Colors (foregrounds only — backgrounds stay neutral) */
-  --sa-primary:         #29A9E0; /* Global Fin X sky blue */
-  --sa-accent:          #F7941D;
-  --sa-navy:            #e5e5e5; /* Light neutral for legacy text refs */
+  --sa-primary:         #d6a343; /* Viveksha gold */
   --sa-success:         #81c784;
   --sa-danger:          #e57373;
   --sa-warning:         #ffb74d;

@@ -1,6 +1,7 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
+import { Theme } from '../theme';
 
 /**
  * Product name and logo, set by the server (Svn:ProductName, Svn:LogoFile) so each
@@ -9,8 +10,9 @@ import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 @Injectable({ providedIn: 'root' })
 export class Branding {
   readonly productName = signal('SVN Admin');
-  /** Served by the API: the configured logo file, or the built-in logo.png. */
-  readonly logoUrl = 'api/public/logo';
+  private readonly theme = inject(Theme);
+  /** Served by the API: the configured logo file, or the built-in logo for the current theme. */
+  readonly logoUrl = computed(() => (this.theme.dark() ? 'api/public/logo?dark=true' : 'api/public/logo'));
 
   async load(): Promise<void> {
     try {

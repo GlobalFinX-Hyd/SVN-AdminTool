@@ -61,6 +61,15 @@ public class ApiTests : IClassFixture<ApiFactory>
 
     private HttpClient NewClient() => _f.CreateClient(new WebApplicationFactoryClientOptions { HandleCookies = true, AllowAutoRedirect = false });
 
+    [Theory]
+    [InlineData("/api/public/logo", "/logo.svg")]
+    [InlineData("/api/public/logo?dark=true", "/logo-dark.svg")]
+    public async Task Built_in_logo_matches_the_theme(string url, string expected)
+    {
+        var r = await NewClient().GetAsync(url);
+        Assert.Equal(expected, r.Headers.Location?.OriginalString);
+    }
+
     /// <summary>Sends the XSRF-TOKEN cookie back as the header, like Angular does.</summary>
     private static async Task<HttpResponseMessage> Send(HttpClient c, HttpMethod m, string url, object? body = null)
     {
