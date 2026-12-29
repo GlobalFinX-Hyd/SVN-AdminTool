@@ -10,13 +10,13 @@ Thanks for helping. Bug reports, fixes, docs and new features are all welcome.
 
 ## Development setup
 
-You need the .NET 10 SDK and Node.js 22+. See **Quick start** in the [README](README.md): the API runs against
+You need the .NET 10 SDK and Node.js 22+ with pnpm 10. See **Quick start** in the [README](README.md): the API runs against
 the sample data in `dev-data/`, and the Angular dev server proxies `/api` to it.
 
 ## Pull requests
 
 1. Keep each pull request to one change, and add or update tests for it.
-2. Run the tests: `cd server && dotnet test`. Run `npm run build` in `client/` for UI changes.
+2. Run the tests: `cd server && dotnet test`. Run `pnpm run build` in `client/` for UI changes.
 3. Anything that changes the generated passwd or authz files needs a test in `AuthzFileTests.cs` or
    `AccessEvaluatorTests.cs`. A wrong authz file can lock everyone out of SVN.
 4. Database changes go in a new numbered file in `server/SvnAdmin.Api/Data/Migrations/`. Never edit a

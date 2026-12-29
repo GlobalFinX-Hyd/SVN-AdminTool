@@ -62,7 +62,7 @@ Screenshots use sample data only.
 
 - Windows Server or Windows 10/11 running Apache httpd with `mod_dav_svn` (the service host is Windows-only today)
 - Subversion command-line tools (`svn`, `svnadmin`, `svnlook`) matching your `mod_dav_svn` version
-- To build: .NET 10 SDK and Node.js 22+
+- To build: .NET 10 SDK and Node.js 22+ with pnpm 10
 
 ## Quick start (local, with sample data)
 
@@ -73,8 +73,8 @@ dotnet run --no-launch-profile -- --environment Development
 
 # terminal 2: UI with live reload on http://localhost:4200 (proxies /api to the API)
 cd client
-npm ci
-npm start
+pnpm install
+pnpm start
 ```
 
 Sign in with the sample accounts in [`dev-data/README.md`](dev-data/README.md). Use `localhost`, not `127.0.0.1`,

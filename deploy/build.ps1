@@ -18,7 +18,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Tests failed. Nothing was built.' }
 
 Push-Location (Join-Path $root 'client')
 try {
-    if (-not (Test-Path node_modules)) { npm ci }
+    if (-not (Test-Path node_modules)) {
+        pnpm install --frozen-lockfile
+        if ($LASTEXITCODE -ne 0) { throw 'pnpm install failed' }
+    }
     Write-Host 'Building the UI...' -ForegroundColor Cyan
     # On some Windows machines Angular's esbuild helper keeps the process alive after a finished build,
     # so wait for Angular's own "complete"/"failed" line, then end the leftover process tree.

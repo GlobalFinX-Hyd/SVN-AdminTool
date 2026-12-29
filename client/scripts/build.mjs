@@ -5,11 +5,10 @@
 import { spawn, execFileSync } from 'node:child_process';
 
 const isWin = process.platform === 'win32';
-const args = ['ng', 'build', ...process.argv.slice(2)];
-const child = spawn(isWin ? 'npx.cmd' : 'npx', args, {
+const args = ['node_modules/@angular/cli/bin/ng.js', 'build', ...process.argv.slice(2)];
+const child = spawn(process.execPath, args, {
   stdio: ['ignore', 'pipe', 'pipe'],
   detached: !isWin, // own process group on Linux/macOS, so the whole tree can be ended
-  shell: isWin,
 });
 
 let output = '';

@@ -27,7 +27,7 @@ The paths below use `C:\Subversion` and `C:\SvnAdmin`. Use whatever matches your
    account is in it.
 5. Optional: SMTP details for "forgot password" and welcome emails (any SMTP provider that supports STARTTLS or TLS).
 
-## 1. Build (on a machine with the .NET 10 SDK and Node.js 22+)
+## 1. Build (on a machine with the .NET 10 SDK and Node.js 22+ with pnpm 10)
 
 ```powershell
 .\deploy\build.ps1
